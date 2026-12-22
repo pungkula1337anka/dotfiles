@@ -4,6 +4,7 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -199,7 +200,7 @@ Item {
         }
     }
 
-    FloatingWindow {
+    Window {
         id: networkPopup
         visible: false
         title: "Quack Network"

@@ -166,7 +166,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 18
-            color: "#e61e1e2e"
+            color: "#1e1e2e"
             border.color: "#554b89b4"
             border.width: 1
         }

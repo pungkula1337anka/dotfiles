@@ -4,6 +4,7 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -60,7 +61,7 @@ Item {
             : root.positionWindow(calendarPopup)
     }
 
-    FloatingWindow {
+    Window {
         id: calendarPopup
         visible: false
         title: "Quack Calendar"
@@ -135,7 +136,7 @@ Item {
         }
     }
 
-    FloatingWindow {
+    Window {
         id: calendarMenu
         visible: false
         title: "Quack Calendar Menu"

@@ -4,6 +4,7 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -151,7 +152,7 @@ Item {
         }
     }
 
-    FloatingWindow {
+    Window {
         id: weatherPopup
         visible: false
         title: "Quack Weather"

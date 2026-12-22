@@ -6,9 +6,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 Item {
     id: root
@@ -152,11 +152,11 @@ Item {
         }
     }
 
-    Window {
+    FloatingWindow {
         id: weatherPopup
         visible: false
         title: "Quack Weather"
-        flags: Qt.Window | Qt.FramelessWindowHint
+        flags: Qt.FramelessWindowHint
         width: 304
         height: 548
         color: "transparent"

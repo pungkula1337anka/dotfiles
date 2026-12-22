@@ -1,6 +1,6 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
-// dotfiles/home/.config/quickshell/components/CalendarControl.qml ⮞ https://github.com/quackhack-mcblindy/dotfiles
-// » ★ QuackHack-McBLindy.com ★ «
+// dotfiles/home/.config/quickshell/components/CalendarControl.qml
+// Calendar windows are regular Quickshell FloatingWindow toplevels, managed by Hyprland.
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick
@@ -24,6 +24,14 @@ Item {
     Process { id: importIcs; command: ["sh", "-lc", "bash \"$HOME/.config/quickshell/scripts/calendar-ics-manager\" import"] }
     Process { id: openIcsFolder; command: ["sh", "-lc", "bash \"$HOME/.config/quickshell/scripts/calendar-ics-manager\" folder"] }
 
+    function positionWindow(window) {
+        const point = root.mapToGlobal(Qt.point(root.width - window.width, root.height + 6))
+        window.x = point.x
+        window.y = point.y
+        window.visible = true
+        window.requestActivate()
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: 4
@@ -38,8 +46,6 @@ Item {
         text: "󰃭"
         color: calendarMouse.containsMouse ? "#ffffff" : root.accent
         font.pixelSize: 16
-        scale: 1.0
-        Behavior on scale { NumberAnimation { duration: 110 } }
         Behavior on color { ColorAnimation { duration: 110 } }
     }
 
@@ -49,28 +55,35 @@ Item {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: (mouse) => mouse.button === Qt.RightButton ? calendarMenu.open() : calendarPopup.open()
+        onClicked: (mouse) => mouse.button === Qt.RightButton
+            ? root.positionWindow(calendarMenu)
+            : root.positionWindow(calendarPopup)
     }
 
-    Popup {
+    FloatingWindow {
         id: calendarPopup
-        parent: root
-        popupType: Popup.Window
-        x: root.width - width
-        y: root.height + 6
+        visible: false
+        title: "Quack Calendar"
+        flags: Qt.FramelessWindowHint
         width: 280
         height: 300
-        padding: 12
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle {
+        color: "transparent"
+
+        Shortcut { sequence: "Escape"; onActivated: calendarPopup.visible = false }
+
+        Rectangle {
+            anchors.fill: parent
             radius: 9
             color: "#242436"
             border.color: "#4935d875"
             border.width: 1
         }
+
         ColumnLayout {
             anchors.fill: parent
+            anchors.margins: 12
             spacing: 8
+
             RowLayout {
                 Layout.fillWidth: true
                 Button {
@@ -117,43 +130,47 @@ Item {
             Button {
                 text: "Open calendar app"
                 Layout.fillWidth: true
-                onClicked: { calendarPopup.close(); openCalendar.running = true }
+                onClicked: { calendarPopup.visible = false; openCalendar.running = true }
             }
         }
     }
 
-    Popup {
+    FloatingWindow {
         id: calendarMenu
-        parent: root
-        x: root.width - width
-        y: root.height + 6
+        visible: false
+        title: "Quack Calendar Menu"
+        flags: Qt.FramelessWindowHint
         width: 190
         height: 142
-        padding: 8
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle {
+        color: "transparent"
+
+        Shortcut { sequence: "Escape"; onActivated: calendarMenu.visible = false }
+
+        Rectangle {
+            anchors.fill: parent
             radius: 9
             color: "#242436"
             border.color: "#4935d875"
         }
         ColumnLayout {
             anchors.fill: parent
+            anchors.margins: 8
             spacing: 4
             Text { text: "Calendar"; color: root.accent; font.pixelSize: 12; Layout.leftMargin: 7 }
             Button {
                 text: "Open calendar"
                 Layout.fillWidth: true
-                onClicked: { calendarMenu.close(); openCalendar.running = true }
+                onClicked: { calendarMenu.visible = false; openCalendar.running = true }
             }
             Button {
                 text: "Import .ics…"
                 Layout.fillWidth: true
-                onClicked: { calendarMenu.close(); importIcs.running = true }
+                onClicked: { calendarMenu.visible = false; importIcs.running = true }
             }
             Button {
                 text: "Open ICS folder"
                 Layout.fillWidth: true
-                onClicked: { calendarMenu.close(); openIcsFolder.running = true }
+                onClicked: { calendarMenu.visible = false; openIcsFolder.running = true }
             }
         }
     }

@@ -191,23 +191,27 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             root.refresh()
-            networkPopup.open()
+            const point = root.mapToGlobal(Qt.point(root.width - networkPopup.width, root.height + 6))
+            networkPopup.x = point.x
+            networkPopup.y = point.y
+            networkPopup.visible = true
+            networkPopup.requestActivate()
         }
     }
 
-    Popup {
+    FloatingWindow {
         id: networkPopup
-        parent: root
-        popupType: Popup.Window
-        x: root.width - width
-        y: root.height + 6
+        visible: false
+        title: "Quack Network"
+        flags: Qt.FramelessWindowHint
         width: 330
         height: 440
-        focus: true
-        modal: true
-        padding: 14
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle {
+        color: "transparent"
+
+        Shortcut { sequence: "Escape"; onActivated: networkPopup.visible = false }
+
+        Rectangle {
+            anchors.fill: parent
             radius: 10
             color: root.background
             border.color: "#4935d875"
@@ -215,6 +219,7 @@ Item {
 
         ColumnLayout {
             anchors.fill: parent
+            anchors.margins: 14
             spacing: 10
 
             RowLayout {

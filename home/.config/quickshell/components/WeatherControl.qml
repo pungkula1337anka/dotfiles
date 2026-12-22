@@ -142,28 +142,35 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: weatherPopup.open()
+        onClicked: {
+            const point = root.mapToGlobal(Qt.point(root.width - weatherPopup.width, root.height + 6))
+            weatherPopup.x = point.x
+            weatherPopup.y = point.y
+            weatherPopup.visible = true
+            weatherPopup.requestActivate()
+        }
     }
 
-    Popup {
+    FloatingWindow {
         id: weatherPopup
-        parent: root
-        popupType: Popup.Window
-        x: root.width - width
-        y: root.height + 6
+        visible: false
+        title: "Quack Weather"
+        flags: Qt.FramelessWindowHint
         width: 304
         height: 548
-        padding: 0
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        color: "transparent"
 
-        background: Rectangle {
+        Shortcut { sequence: "Escape"; onActivated: weatherPopup.visible = false }
+
+        Rectangle {
+            anchors.fill: parent
             radius: 18
-            color: "#e61e1e2e"
+            color: "#1e1e2e"
             border.color: "#554b89b4"
             border.width: 1
         }
 
-        contentItem: ColumnLayout {
+        ColumnLayout {
             anchors.fill: parent
             anchors.margins: 18
             spacing: 12

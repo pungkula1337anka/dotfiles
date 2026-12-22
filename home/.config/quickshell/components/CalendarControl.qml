@@ -1,6 +1,6 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 // dotfiles/home/.config/quickshell/components/CalendarControl.qml
-// Calendar windows are regular Quickshell FloatingWindow toplevels, managed by Hyprland.
+// Calendar controls use native Qt Quick Window toplevels, managed by Hyprland.
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick

@@ -6,9 +6,9 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 Item {
     id: root
@@ -200,11 +200,11 @@ Item {
         }
     }
 
-    Window {
+    FloatingWindow {
         id: networkPopup
         visible: false
         title: "Quack Network"
-        flags: Qt.Window | Qt.FramelessWindowHint
+        flags: Qt.FramelessWindowHint
         width: 330
         height: 440
         color: "transparent"

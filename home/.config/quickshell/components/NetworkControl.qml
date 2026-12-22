@@ -192,13 +192,11 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             root.refresh()
-            {
-                const point = root.mapToGlobal(Qt.point(root.width - networkPopup.width, root.height + 6))
-                networkPopup.x = point.x
-                networkPopup.y = point.y
-                networkPopup.visible = true
-                networkPopup.requestActivate()
-            }
+            const point = root.mapToGlobal(Qt.point(root.width - networkPopup.width, root.height + 6))
+            networkPopup.x = point.x
+            networkPopup.y = point.y
+            networkPopup.visible = true
+            networkPopup.requestActivate()
         }
     }
 

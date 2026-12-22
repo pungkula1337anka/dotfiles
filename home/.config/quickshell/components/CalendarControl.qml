@@ -1,14 +1,14 @@
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 // dotfiles/home/.config/quickshell/components/CalendarControl.qml
-// Calendar windows are regular Wayland toplevels, managed by Hyprland.
+// Calendar windows are regular Quickshell FloatingWindow toplevels, managed by Hyprland.
 // ★ ─────────────────────────────────────────────────────────────────────── ★
 
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 Item {
     id: root
@@ -61,11 +61,11 @@ Item {
             : root.positionWindow(calendarPopup)
     }
 
-    Window {
+    FloatingWindow {
         id: calendarPopup
         visible: false
         title: "Quack Calendar"
-        flags: Qt.Window | Qt.FramelessWindowHint
+        flags: Qt.FramelessWindowHint
         width: 280
         height: 300
         color: "transparent"
@@ -136,11 +136,11 @@ Item {
         }
     }
 
-    Window {
+    FloatingWindow {
         id: calendarMenu
         visible: false
         title: "Quack Calendar Menu"
-        flags: Qt.Window | Qt.FramelessWindowHint
+        flags: Qt.FramelessWindowHint
         width: 190
         height: 142
         color: "transparent"

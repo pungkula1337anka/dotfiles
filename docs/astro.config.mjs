@@ -18,42 +18,7 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			lastUpdated: true,
 			sidebar: [
-				{
-					label: 'Add new host',
-					items: [{ autogenerate: { directory: 'new-host' } }],
-				},
-				{
-					label: 'View machines',
-					items: [{ autogenerate: { directory: 'hosts' } }],
-				},
-				{
-					label: 'Keybindings',
-					items: [{ autogenerate: { directory: 'keybindings' } }],
-				},
-				{
-					label: 'Secrets',
-					items: [{ autogenerate: { directory: 'secrets' } }],
-				},		
-				{
-					label: 'CLI',
-					items: [{ autogenerate: { directory: 'cli' } }],
-				},
-				{
-					label: 'Voice',
-					items: [{ autogenerate: { directory: 'voice' } }],
-				},
-				{
-					label: 'Tests',
-					items: [{ autogenerate: { directory: 'tests' } }],
-				},
-				{
-					label: 'Workflows',
-					items: [{ autogenerate: { directory: 'workflows' } }],
-				},
-				{
-					label: 'Option reference',
-					items: [{ autogenerate: { directory: 'reference/options' } }],
-				},
+				{ label: 'Home', link: '/' },
 			],
 		}),
 	],
